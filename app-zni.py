@@ -18,8 +18,6 @@ df_zni = df_zni.merge(
     how='left'
 )
 
-
-
 df_zni['DEPARTAMENTO'] = df_zni['Nombre_departamento']
 df_zni = df_zni.drop(columns=['Código Departamento','Nombre_departamento'])
 
@@ -67,9 +65,6 @@ df_zni.dropna(inplace = True)
 df_zni['ENERGÍA ACTIVA'] = df_zni['ENERGÍA ACTIVA'].str.replace('.', '', regex=False)
 df_zni['ENERGÍA ACTIVA'] = df_zni['ENERGÍA ACTIVA'].str.replace(',', '', regex=False).astype(float).astype(int)
 
-st.dataframe(df_zni)
-
-
 #df_zni['ENERGÍA REACTIVA'] = df_zni['ENERGÍA REACTIVA'].str.replace('.', '', regex=False).astype(int)
 
 df_zni['POTENCIA MÁXIMA'] = df_zni['POTENCIA MÁXIMA'].str.replace('.', '', regex=False)
@@ -92,3 +87,5 @@ df_pivote = df_zni.pivot_table(
 
 # VISUALIZACIÓN DE DATOS===================================
 st.image('img/encabezado.png')
+
+st.dataframe(df_zni)
